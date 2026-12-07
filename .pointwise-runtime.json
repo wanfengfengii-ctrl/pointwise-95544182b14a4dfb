@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "kind": "api",
+  "name": "pointwise-community-projection-rehearsal",
+  "description": "社区无图投影排练：8x8 场地图/帘位/可见区登记、带转轴多格纸板逐阶段覆盖验证、批准与断联回放、帘位调整保护口径裁决、重启复阅。",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "health_path": "/api/health",
+  "ready_marker": "POINTWISE_SERVER_READY",
+  "start": [
+    "python3",
+    "-B",
+    "serve.py",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8765",
+    "--data-dir",
+    "data"
+  ],
+  "verify": [
+    "python3",
+    "-B",
+    "verify.py"
+  ],
+  "demo": [
+    "python3",
+    "-B",
+    "demo.py"
+  ]
+}
